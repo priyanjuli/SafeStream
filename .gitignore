@@ -1,0 +1,9 @@
+saved_model/
+raw_data/
+model/data/
+__pycache__/
+*.pyc
+*.onnx
+*.safetensors
+.env
+node_modules/

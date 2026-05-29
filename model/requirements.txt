@@ -1,0 +1,9 @@
+torch==2.3.0
+transformers==4.41.0
+datasets==2.19.0
+scikit-learn==1.4.2
+pandas==2.2.2
+numpy==1.26.4
+onnx==1.16.0
+onnxruntime==1.18.0
+accelerate==0.30.0

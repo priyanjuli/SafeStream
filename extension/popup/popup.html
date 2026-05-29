@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HinglishGuard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      width: 300px;
+      background: #0f0f0f;
+      color: #f1f1f1;
+      padding: 16px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .logo { font-size: 15px; font-weight: 600; color: #fff; }
+    .logo span { color: #E24B4A; }
+    .toggle-wrap { display: flex; align-items: center; gap: 8px; }
+    .toggle-label { font-size: 12px; color: #aaa; }
+    .switch { position: relative; display: inline-block; width: 36px; height: 20px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; inset: 0;
+      background: #333; border-radius: 20px; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .slider:before {
+      content: "";
+      position: absolute;
+      width: 14px; height: 14px;
+      left: 3px; top: 3px;
+      background: white; border-radius: 50%;
+      transition: transform 0.2s;
+    }
+    input:checked + .slider { background: #1D9E75; }
+    input:checked + .slider:before { transform: translateX(16px); }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      background: #1a1a1a;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .stat-label { font-size: 10px; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+    .stat-value { font-size: 22px; font-weight: 600; }
+    .stat-value.hate     { color: #E24B4A; }
+    .stat-value.offensive { color: #EF9F27; }
+    .stat-value.normal   { color: #1D9E75; }
+    .stat-value.total    { color: #fff; }
+
+    .section-label {
+      font-size: 11px; color: #888; text-transform: uppercase;
+      letter-spacing: 0.05em; margin-bottom: 8px;
+    }
+    .mode-group { display: flex; gap: 6px; margin-bottom: 16px; }
+    .mode-btn {
+      flex: 1; padding: 7px 0;
+      border: 1px solid #333; border-radius: 6px;
+      background: transparent; color: #aaa;
+      font-size: 12px; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mode-btn.active { background: #1D9E75; border-color: #1D9E75; color: #fff; }
+
+    .status-row {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 11px; color: #666;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #E24B4A; }
+    .dot.ok { background: #1D9E75; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">Safe<span>STream</span></div>
+    <div class="toggle-wrap">
+      <span class="toggle-label" id="toggleLabel">On</span>
+      <label class="switch">
+        <input type="checkbox" id="enableToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total scanned</div>
+      <div class="stat-value total" id="statTotal">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Hate speech</div>
+      <div class="stat-value hate" id="statHate">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Offensive</div>
+      <div class="stat-value offensive" id="statOffensive">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Clean</div>
+      <div class="stat-value normal" id="statClean">0</div>
+    </div>
+  </div>
+
+  <div class="section-label">Action mode</div>
+  <div class="mode-group">
+    <button class="mode-btn active" data-mode="blur">Blur</button>
+    <button class="mode-btn" data-mode="flag">Flag</button>
+    <button class="mode-btn" data-mode="hide">Hide</button>
+  </div>
+
+  <div class="status-row">
+    <div class="dot ok" id="statusDot"></div>
+    <span id="statusText">Backend connected</span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
